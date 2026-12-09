@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fabrikslinjen – från råvara till produkt</title>
+<meta name="description" content="Lägg stegen i rätt ordning: från tidning till nytt papper, från vete till bröd och från matrester till biogas. Teknik åk 7–9, femton kedjor i tre nivåer.">
+<meta property="og:title" content="Fabrikslinjen – från råvara till produkt">
+<meta property="og:description" content="Femton kedjor från råvara till färdig produkt – och vad som händer med resten. Teknik åk 7–9.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fabrikslinjen.shipholm.dev/kort.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fabrikslinjen.shipholm.dev/">
+<meta name="skolappar:kotten" content="top-left">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-09">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+
+<header class="hud" id="hud" hidden>
+  <div class="hud-rad">
+    <span class="hud-prickar" id="hudprickar" role="status" aria-label="Uppgifter i nivån"></span>
+    <span class="hud-stjarnor" id="stjarnrad" role="status">★ 0</span>
+    <button class="hud-knapp" id="ljudknapp" aria-label="Stäng av ljud">🔊</button>
+  </div>
+</header>
+
+<main id="spela" hidden>
+  <div class="topp">
+    <h1 class="fraga" id="fraga"></h1>
+    <p class="amne" id="amne"></p>
+  </div>
+
+  <ol class="kedja" id="kedja" aria-label="Kedjan i ordning"></ol>
+
+  <div class="hylla" id="hylla" aria-label="Steg att välja bland"></div>
+
+  <div class="forklaringsrad">
+    <p class="forklaring" id="forklaring" hidden></p>
+    <button class="nasta" id="nasta" hidden>Nästa</button>
+  </div>
+</main>
+
+<section class="start" id="start">
+  <div class="start-inner">
+    <div class="kotten-ram" id="kottenstart" aria-hidden="true"></div>
+    <h1>Fabrikslinjen</h1>
+    <p class="ingress">Ett steg i taget: från råvara till färdig produkt. Lägg korten i rätt ordning och se vad som händer med resten.</p>
+    <button class="spela-knapp" id="spelaknapp">Spela</button>
+    <p class="start-niva">Tre nivåer · femton kedjor · stjärnor för den som lägger rätt direkt</p>
+
+    <details class="vuxen">
+      <summary>För dig som är vuxen</summary>
+      <p><strong>Vad appen tränar:</strong> att läsa en industriell process som en kedja – vilket steg som måste komma först, varför ordningen inte kan bytas, och vad som händer med biprodukterna. Varje kedja avslutas med en skriven och uppläst förklaring.</p>
+      <p><strong>Lgr22, teknik åk 7–9:</strong> ”Bearbetning av råvara till färdig produkt och hantering av avfall i någon industriell process, till exempel återvinning av papper eller framställning av bröd.” (TK.7-9.2.4) och ”Konsekvenser av teknikval, till exempel i fråga om resursanvändning, miljö och människors hälsa.” (TK.7-9.1.3)</p>
+      <p><strong>Källor:</strong> Skogsindustrierna (pappers- och massaframställning, avsvärtning och slam), Sveriges lantbruksuniversitet och Jordbruksverket (betmassa som foder), Avfall Sverige (rötning och biogödsel), Svenska glasbrukens beskrivning av glasåtervinning, samt Livsmedelsverkets beskrivning av brödprocessen.</p>
+      <p><strong>Så funkar det:</strong> tryck på det kort som är nästa steg. Rätt kort flyttar in i kedjan och ger en stjärna om du inte har gissat fel i uppgiften. Fel kort kostar ingenting – du får en ledtråd, och efter två fel pulserar rätt kort. Ingen klocka, inget som tar slut, ingen inloggning och inga länkar ut.</p>
+      <p class="meta">Version 1 · uppdaterad 2026-12-09</p>
+    </details>
+  </div>
+</section>
+
+<section class="slut" id="niva" hidden>
+  <div class="slut-inner">
+    <div class="kotten-ram" id="kottenniva" aria-hidden="true"></div>
+    <h2 id="nivarubrik">Snyggt!</h2>
+    <p class="slutrad" id="nivarad"></p>
+    <button class="spela-knapp" id="fortsattknapp">Fortsätt</button>
+  </div>
+</section>
+
+<section class="slut" id="slut" hidden>
+  <div class="slut-inner">
+    <div class="kotten-ram" id="kottenslut" aria-hidden="true"></div>
+    <h2 id="slutrubrik">Alla nivåer är klara!</h2>
+    <p class="slutstjarnor" id="slutstjarnor">★ 0 av 15</p>
+    <p class="slutrad" id="slutrad"></p>
+    <button class="spela-knapp" id="igenknapp">Spela igen</button>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
